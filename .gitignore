@@ -1,0 +1,26 @@
+# Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Backend
+**/target/
+**/*.log
+
+# Ortam dosyaları
+**/.env
+**/.env.*
+!**/.env.example
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Yerel backend ayarları
+invoice-portal-backend/src/main/resources/application.properties
+
+# Yerel REST Client test dosyaları
+**/*.http

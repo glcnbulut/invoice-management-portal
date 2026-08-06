@@ -1,0 +1,218 @@
+.invoice-create-form {
+  width: 100%;
+}
+
+.invoice-form-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.invoice-form-fieldset:disabled {
+  cursor: progress;
+}
+
+.invoice-form-fieldset:disabled
+  .invoice-section-card {
+  opacity: 0.82;
+}
+
+.invoice-section-card-error {
+  border-color: #fda29b;
+  box-shadow:
+    0 0 0 2px rgba(217, 45, 32, 0.04),
+    0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.invoice-create-form
+  .invoice-form-control-error {
+  border-color: #d92d20;
+  background-color: #fffafa;
+}
+
+.invoice-create-form
+  .invoice-form-control-error:focus {
+  border-color: #d92d20;
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(217, 45, 32, 0.13);
+}
+
+.invoice-field-error-message {
+  margin: 6px 0 0;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.invoice-create-form
+  input[aria-invalid='true'],
+.invoice-create-form
+  select[aria-invalid='true'] {
+  border-color: #d92d20;
+}
+
+.invoice-create-form
+  input[aria-invalid='true']:focus,
+.invoice-create-form
+  select[aria-invalid='true']:focus {
+  border-color: #d92d20;
+  box-shadow:
+    0 0 0 3px rgba(217, 45, 32, 0.13);
+}
+
+.invoice-create-form
+  .invoice-customer-toolbar {
+  align-items: start;
+}
+
+.invoice-create-form
+  .invoice-clear-button {
+  margin-top: 26px;
+}
+
+.invoice-save-error {
+  margin-bottom: 16px;
+}
+
+.invoice-form-error-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid #fda29b;
+  border-radius: 10px;
+  background-color: #fef3f2;
+}
+
+.invoice-form-error-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #fee4e2;
+  color: #b42318;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.invoice-form-error-summary strong {
+  display: block;
+  color: #912018;
+  font-size: 13px;
+}
+
+.invoice-form-error-summary p {
+  margin: 4px 0 0;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.invoice-save-actions-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 22px;
+  border: 1px solid #b2ccff;
+  border-radius: 14px;
+  background-color: #f8faff;
+  box-sizing: border-box;
+  box-shadow:
+    0 5px 16px rgba(15, 23, 42, 0.05);
+}
+
+.invoice-save-buttons {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.invoice-save-buttons button {
+  white-space: nowrap;
+}
+
+.invoice-save-button {
+  min-width: 190px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.invoice-save-spinner {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 2px solid
+    rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation:
+    invoice-save-spin
+    0.7s linear infinite;
+}
+
+@keyframes invoice-save-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+Sidebar açıkken içerik alanı
+daralabildiği için butonları daha
+erken alt satıra geçiriyoruz.
+*/
+@media (max-width: 1100px) {
+  .invoice-save-actions-card {
+    align-items: stretch;
+  }
+
+  .invoice-save-buttons {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .invoice-save-buttons button,
+  .invoice-save-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .invoice-create-form
+    .invoice-clear-button {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .invoice-save-actions-card {
+    padding: 18px;
+  }
+
+  .invoice-save-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-save-buttons
+    .secondary-button {
+    order: 2;
+  }
+
+  .invoice-save-buttons
+    .invoice-save-button {
+    order: 1;
+  }
+}

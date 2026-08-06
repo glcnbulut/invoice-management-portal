@@ -1,0 +1,12 @@
+spring.application.name=invoice-portal-backend
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/VERITABANI_ADI
+spring.datasource.username=POSTGRES_KULLANICI_ADI
+spring.datasource.password=POSTGRES_SIFRESI
+
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+jwt.secret=BURAYA_GUCLU_BIR_JWT_ANAHTARI_YAZIN
+jwt.expiration=3600000

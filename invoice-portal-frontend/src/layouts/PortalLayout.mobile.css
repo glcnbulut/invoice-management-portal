@@ -1,0 +1,239 @@
+/*
+ * Masaüstünde mobil menü elemanları
+ * gösterilmez.
+ */
+
+.mobile-menu-button,
+.sidebar-close-button,
+.sidebar-backdrop {
+  display: none;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+.topbar-left > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * Mobil görünüm
+ */
+
+@media (max-width: 768px) {
+  .portal-layout {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    overflow-x: hidden;
+  }
+
+  /*
+   * Sidebar artık normal sayfa akışında
+   * değildir.
+   *
+   * Başlangıçta ekranın sol tarafında
+   * gizlenir.
+   */
+  .sidebar {
+    position: fixed;
+    z-index: 2100;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(290px, 86vw);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 16px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    transform: translateX(-100%);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  /*
+   * Menü açıkken sidebar ekranın içine
+   * gelir.
+   */
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    box-shadow:
+      18px 0 45px
+      rgba(15, 23, 42, 0.3);
+  }
+
+  .sidebar-brand {
+    position: relative;
+    padding-right: 42px;
+  }
+
+  .sidebar-close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid
+      rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    background-color:
+      rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 25px;
+    line-height: 1;
+  }
+
+  .sidebar-close-button:hover {
+    background-color:
+      rgba(255, 255, 255, 0.12);
+  }
+
+  .sidebar-navigation {
+    padding-top: 16px;
+  }
+
+  .sidebar-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  /*
+   * Sidebar açıldığında sayfanın
+   * geri kalanını karartır.
+   */
+  .sidebar-backdrop {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: block;
+    padding: 0;
+    border: none;
+    background-color:
+      rgba(15, 23, 42, 0.58);
+    cursor: pointer;
+    backdrop-filter: blur(2px);
+  }
+
+  .portal-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /*
+   * Mobil üst çubuk sayfa kaydırılırken
+   * üstte kalır.
+   */
+  .topbar {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    min-height: 64px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #d0d5dd;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #172033;
+    cursor: pointer;
+  }
+
+  .mobile-menu-button:hover {
+    border-color: #84adff;
+    background-color: #eff4ff;
+    color: #175cd3;
+  }
+
+  .mobile-menu-button span {
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  .topbar-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .topbar-left > strong {
+    font-size: 15px;
+  }
+
+  .user-area {
+    flex-shrink: 0;
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .portal-page-content {
+    padding: 20px 16px 28px;
+  }
+}
+
+/*
+ * Daha dar telefonlarda kullanıcı adı
+ * gizlenir. Avatar görünmeye devam eder.
+ */
+
+@media (max-width: 480px) {
+  .topbar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .topbar-left {
+    gap: 9px;
+  }
+
+  .topbar-left > strong {
+    font-size: 14px;
+  }
+
+  .user-area .user-details {
+    display: none;
+  }
+
+  .portal-page-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+/*
+ * Çok dar ekranlarda portal başlığının
+ * taşmasını engeller.
+ */
+
+@media (max-width: 370px) {
+  .topbar-left > strong {
+    max-width: 150px;
+  }
+
+  .sidebar {
+    width: 88vw;
+  }
+}
